@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恋愛依存度診断｜あなたが恋愛で失っている時間とエネルギーを数値化｜無料</title>
+<meta name="description" content="3軸スコア(相手依存・恋愛依存・別れ恐怖)で恋愛依存度を測定。1日に相手のことを考える時間や感情コストを年間換算。8つの依存パターンに分類する無料診断。">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="恋愛依存度診断">
+<meta property="og:description" content="「普通の恋愛だと思ってる」人の87%が依存域に入っています。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #0a0a0f;
+    color: #f1f5f9;
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(244, 114, 182, 0.12), transparent 50%),
+      radial-gradient(circle at 85% 55%, rgba(192, 132, 252, 0.06), transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(244, 114, 182, 0.05), transparent 60%);
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    pointer-events: none; z-index: 1;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 16px; position: relative; z-index: 2; }
+
+  /* 起動オーバーレイ */
+  .boot-overlay {
+    position: fixed; inset: 0; background: #0a0a0f; z-index: 999;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    animation: bootFadeOut 2.4s ease forwards;
+  }
+  @keyframes bootFadeOut {
+    0%, 60% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+  .boot-overlay .pre-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(15px, 4vw, 24px);
+    color: #f9a8d4;
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
+    font-weight: 900; text-align: center; line-height: 1.5;
+    overflow: hidden; border-right: 2px solid #f472b6;
+    white-space: nowrap;
+    animation: typewriter 1.5s steps(28) forwards, caretBlink 0.6s step-end infinite alternate;
+  }
+  @keyframes typewriter { from { width: 0; } to { width: 100%; } }
+  @keyframes caretBlink { from { border-color: #f472b6; } to { border-color: transparent; } }
+  .boot-overlay .pre-sub {
+    font-family: 'Orbitron', sans-serif; font-size: 10px; color: #94a3b8;
+    letter-spacing: 0.25em; margin-top: 16px; opacity: 0;
+    animation: preFade 0.6s ease 1.5s forwards;
+  }
+  @keyframes preFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ヘッダー */
+  .header { text-align: center; padding: 20px 0 28px; }
+  .header-badges {
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .free-badge {
+    background: linear-gradient(135deg, #f472b6, #c084fc); color: #0a0a0f;
+    padding: 6px 14px; border-radius: 2px;
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 10px;
+    letter-spacing: 0.25em;
+    box-shadow: 0 0 24px rgba(244, 114, 182, 0.5);
+    animation: badgePulse 2.4s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 24px rgba(244, 114, 182, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(244, 114, 182, 0.8); }
+  }
+  .series-tag {
+    font-family: 'Orbitron', sans-serif; font-size: 9.5px; color: #94a3b8;
+    letter-spacing: 0.3em; padding: 5px 12px; border: 1px solid #4a1030;
+    border-radius: 2px; text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Orbitron', sans-serif; font-size: clamp(24px, 6.5vw, 36px);
+    font-weight: 900; line-height: 1.2; margin-bottom: 6px; letter-spacing: 0.04em;
+  }
+  h1 .h1-line1 {
+    display: block; color: #f9a8d4; font-size: 0.5em;
+    letter-spacing: 0.2em; margin-bottom: 6px;
+  }
+  h1 .h1-line2 {
+    display: block;
+    background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 30px rgba(244, 114, 182, 0.3);
+    font-family: 'Noto Sans JP', sans-serif; font-size: 0.75em;
+    margin-top: 4px; letter-spacing: 0.04em;
+  }
+  .catchphrase {
+    font-size: 14px; color: #f9a8d4; margin: 18px auto 6px;
+    max-width: 540px; line-height: 1.8; font-weight: 700;
+  }
+  .subcopy {
+    font-size: 12px; color: #94a3b8; max-width: 520px; margin: 0 auto 18px; line-height: 1.8;
+  }
+  .header-note {
+    display: inline-block; margin-top: 10px; padding: 10px 16px;
+    background: rgba(244, 114, 182, 0.10);
+    border: 1px solid rgba(244, 114, 182, 0.3); border-left: 3px solid #f472b6;
+    border-radius: 2px; font-size: 11.5px; color: #f9a8d4;
+    line-height: 1.7; text-align: left; max-width: 520px;
+  }
+  .header-note strong { color: #fff; }
+
+  /* ライブスコア */
+  .live-score {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(180deg, rgba(10, 10, 15, 0.96) 80%, transparent);
+    padding: 8px 0; backdrop-filter: blur(8px);
+    margin: 0 -16px 16px; padding-left: 16px; padding-right: 16px;
+    display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #4a1030;
+  }
+  .live-score .lbl {
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #94a3b8; letter-spacing: 0.1em;
+  }
+  .live-score .mini-bar {
+    flex: 1; height: 8px; background: #2a0820; border-radius: 4px;
+    overflow: hidden; position: relative;
+  }
+  .live-score .mini-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, #22c55e 0%, #fbbf24 30%, #f472b6 60%, #ef4444 100%);
+    border-radius: 4px; transition: width 0.5s;
+  }
+  .live-score .mini-val {
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 800;
+    color: #f472b6; min-width: 56px; text-align: right;
+  }
+  .live-score .mini-val span:last-child { font-size: 10px; color: #94a3b8; }
+
+  /* セクション */
+  .section {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.95), rgba(15, 4, 10, 0.95));
+    border: 1px solid #4a1030; border-radius: 2px;
+    padding: 24px 22px; margin: 18px 0; position: relative;
+  }
+  .section::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 50px; height: 2px;
+    background: linear-gradient(90deg, #f472b6, transparent);
+  }
+  .step-label {
+    font-family: 'Orbitron', sans-serif; font-size: 10px; color: #f9a8d4;
+    letter-spacing: 0.3em; margin-bottom: 6px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-label::before { content: '◆'; color: #f472b6; }
+  .section-title {
+    font-size: 17px; font-weight: 900; color: #f1f5f9;
+    margin-bottom: 18px; letter-spacing: 0.02em;
+  }
+  .axis-divider {
+    margin: 22px 0 14px; padding: 12px 14px;
+    background: rgba(244, 114, 182, 0.08);
+    border: 1px solid rgba(244, 114, 182, 0.25); border-left: 3px solid #f472b6;
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .axis-divider.axis-b { border-left-color: #c084fc; background: rgba(192, 132, 252, 0.06); }
+  .axis-divider.axis-b .axis-name { color: #d8b4fe; }
+  .axis-divider.axis-c { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.06); }
+  .axis-divider.axis-c .axis-name { color: #fca5a5; }
+  .axis-divider .axis-name {
+    font-size: 14px; font-weight: 800; color: #f9a8d4; letter-spacing: 0.03em;
+  }
+  .axis-divider .axis-count {
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #94a3b8; letter-spacing: 0.1em;
+  }
+
+  /* フィールド */
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 700; color: #94a3b8;
+    margin-bottom: 10px; letter-spacing: 0.04em;
+  }
+  .field-label .req {
+    font-size: 9px; background: #f472b6; color: #0a0a0f;
+    padding: 2px 6px; border-radius: 2px; font-weight: 900; letter-spacing: 0.05em;
+  }
+  .field-label .opt {
+    font-size: 9px; background: #334155; color: #cbd5e1;
+    padding: 2px 6px; border-radius: 2px; font-weight: 700;
+  }
+  .hint { font-size: 10.5px; color: #64748b; margin-top: 6px; line-height: 1.6; }
+
+  /* ボタングループ */
+  .btn-grid { display: grid; gap: 8px; }
+  .btn-grid.col-2 { grid-template-columns: 1fr 1fr; }
+  .opt-btn {
+    background: #15060e; border: 1px solid #4a1030; color: #94a3b8;
+    padding: 14px 12px; border-radius: 2px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit; text-align: center; line-height: 1.5;
+  }
+  .opt-btn:hover { border-color: rgba(244, 114, 182, 0.5); color: #f1f5f9; transform: translateY(-1px); }
+  .opt-btn.active {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.3), rgba(192, 132, 252, 0.12));
+    border-color: #f472b6; color: #f9a8d4;
+    box-shadow: 0 0 18px rgba(244, 114, 182, 0.3);
+  }
+
+  /* 質問カード */
+  .question-card {
+    background: #15060e; border: 1px solid #4a1030;
+    border-left: 3px solid #4a1030;
+    border-radius: 2px; padding: 16px 16px 14px;
+    margin-bottom: 10px; transition: all 0.3s;
+  }
+  .question-card.answered {
+    border-left-color: #f472b6;
+    background: rgba(244, 114, 182, 0.04);
+  }
+  .question-card.axis-B.answered { border-left-color: #c084fc; background: rgba(192, 132, 252, 0.04); }
+  .question-card.axis-C.answered { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.04); }
+  .question-card .q-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .question-card .q-num {
+    font-family: 'Orbitron', sans-serif; font-size: 10.5px; color: #f472b6;
+    letter-spacing: 0.1em; font-weight: 800;
+    background: rgba(244, 114, 182, 0.1);
+    padding: 3px 8px; border-radius: 2px; flex-shrink: 0;
+  }
+  .question-card .q-num.axis-B { color: #c084fc; background: rgba(192, 132, 252, 0.1); }
+  .question-card .q-num.axis-C { color: #fca5a5; background: rgba(239, 68, 68, 0.1); }
+  .question-card .q-text {
+    font-size: 13.5px; color: #f1f5f9; line-height: 1.6; font-weight: 500;
+  }
+  .q-rating {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px;
+  }
+  .q-rating-btn {
+    background: #0a0a0f; border: 1px solid #4a1030; color: #94a3b8;
+    padding: 12px 4px; border-radius: 2px;
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 800;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .q-rating-btn:hover { border-color: rgba(244, 114, 182, 0.5); color: #f1f5f9; }
+  .q-rating-btn.selected {
+    background: linear-gradient(135deg, #f472b6, #c084fc); color: #fff;
+    border-color: #f472b6; box-shadow: 0 0 14px rgba(244, 114, 182, 0.5);
+  }
+  .q-rating-labels {
+    display: flex; justify-content: space-between;
+    font-size: 9.5px; color: #64748b; margin-top: 6px; padding: 0 2px;
+  }
+
+  /* スライダー */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px;
+    background: linear-gradient(to right, #22c55e 0%, #fbbf24 30%, #f472b6 60%, #ef4444 100%);
+    border-radius: 0; outline: none; margin: 14px 0;
+    touch-action: pan-x; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #0a0a0f; border: 2px solid #f472b6; cursor: grab;
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.6);
+  }
+  input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #0a0a0f; border: 2px solid #f472b6; cursor: grab;
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.6);
+  }
+  .slider-marks {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: #475569;
+    font-family: 'Orbitron', sans-serif; letter-spacing: 0.06em;
+  }
+
+  /* 大数字 */
+  .big-num-display { text-align: center; margin: 8px 0 12px; }
+  .big-num {
+    font-family: 'Orbitron', sans-serif; font-size: 36px; font-weight: 900;
+    color: #f472b6; line-height: 1;
+    text-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
+  }
+  .big-num .unit { font-size: 14px; color: #94a3b8; font-family: 'Noto Sans JP', sans-serif; margin-left: 6px; font-weight: 400; }
+  .big-num .pct { font-size: 18px; color: #94a3b8; margin-left: 4px; }
+
+  /* リアルタイム */
+  .live-preview {
+    margin-top: 14px; padding: 12px 16px;
+    background: rgba(244, 114, 182, 0.05);
+    border: 1px solid rgba(244, 114, 182, 0.25); border-left: 3px solid #f472b6;
+    border-radius: 2px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; flex-wrap: wrap; gap: 6px;
+  }
+  .live-preview .lbl { color: #94a3b8; letter-spacing: 0.05em; }
+  .live-preview .val {
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 800;
+    color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  }
+
+  /* CTA */
+  .cta-wrap { text-align: center; margin: 32px 0 12px; }
+  .cta-btn {
+    background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+    border: none; color: #fff;
+    padding: 20px 50px;
+    font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 900;
+    letter-spacing: 0.2em; border-radius: 2px; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 0 32px rgba(244, 114, 182, 0.4), 0 4px 14px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(244, 114, 182, 0.6), 0 8px 24px rgba(0, 0, 0, 0.5); }
+  .cta-btn:disabled {
+    background: #4a1030; color: #475569; cursor: not-allowed;
+    box-shadow: none; transform: none;
+  }
+  .cta-wrap.calculated .cta-btn { background: linear-gradient(135deg, #15060e, #4a1030); color: #94a3b8; }
+  .cta-wrap.calculated .cta-btn:hover { color: #f9a8d4; }
+  .cta-required {
+    font-size: 11px; color: #f9a8d4; margin-top: 10px; font-weight: 600;
+  }
+
+  /* 進捗バー */
+  .progress-fixed {
+    position: sticky; top: 41px; z-index: 49;
+    background: linear-gradient(180deg, rgba(10, 10, 15, 0.96) 80%, transparent);
+    padding: 6px 0 4px; backdrop-filter: blur(8px);
+    margin: 0 -16px 16px; padding-left: 16px; padding-right: 16px;
+  }
+  .progress-info {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #94a3b8; letter-spacing: 0.1em; margin-bottom: 4px;
+  }
+  .progress-info .pct { color: #f472b6; font-weight: 800; }
+  .progress-bar {
+    height: 3px; background: #2a0820;
+    border-radius: 0; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f472b6, #c084fc);
+    width: 0; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+  }
+
+  /* 結果セクション */
+  #resultArea { display: none; }
+  #resultArea.show {
+    display: block;
+    animation: resultReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes resultReveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .result-block { animation: blockReveal 0.6s ease backwards; }
+  .result-block:nth-child(1) { animation-delay: 0.0s; }
+  .result-block:nth-child(2) { animation-delay: 0.15s; }
+  .result-block:nth-child(3) { animation-delay: 0.30s; }
+  .result-block:nth-child(4) { animation-delay: 0.45s; }
+  .result-block:nth-child(5) { animation-delay: 0.60s; }
+  .result-block:nth-child(6) { animation-delay: 0.75s; }
+  .result-block:nth-child(7) { animation-delay: 0.90s; }
+  .result-block:nth-child(8) { animation-delay: 1.05s; }
+  @keyframes blockReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* メインスコア */
+  .main-card {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.98), rgba(15, 4, 10, 0.98));
+    border: 2px solid #f472b6; border-radius: 2px;
+    padding: 28px 22px; margin: 20px 0; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .main-card.lv-critical {
+    border-color: #ef4444;
+    animation: criticalPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes criticalPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+    50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+  }
+  .main-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(244, 114, 182, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .main-card-title {
+    font-family: 'Orbitron', sans-serif; font-size: 11px;
+    color: #f9a8d4; letter-spacing: 0.25em; margin-bottom: 14px;
+    text-transform: uppercase; position: relative;
+  }
+  .main-card-sub {
+    font-size: 13px; color: #cbd5e1; margin-bottom: 8px; position: relative;
+  }
+  .main-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(72px, 16vw, 100px);
+    font-weight: 900; color: #f472b6; line-height: 1;
+    text-shadow: 0 0 40px rgba(244, 114, 182, 0.6);
+    margin: 8px 0; position: relative; letter-spacing: -0.02em;
+  }
+  .main-score.lv-critical {
+    color: #ef4444;
+    text-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+    animation: scoreBlink 0.9s ease-in-out infinite;
+  }
+  @keyframes scoreBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .main-score .denom { font-size: 0.3em; color: #475569; margin-left: 6px; }
+  .level-tag {
+    display: inline-block; margin: 12px 0;
+    padding: 8px 18px; border: 2px solid;
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 900;
+    letter-spacing: 0.15em; border-radius: 0;
+    position: relative;
+  }
+  .level-tag.lv-stable { border-color: #22c55e; color: #22c55e; }
+  .level-tag.lv-light { border-color: #60a5fa; color: #60a5fa; }
+  .level-tag.lv-mid { border-color: #fbbf24; color: #fbbf24; }
+  .level-tag.lv-high { border-color: #f97316; color: #f97316; }
+  .level-tag.lv-critical { border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.15); }
+  .type-name-row {
+    margin-top: 18px; padding: 14px 16px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.4); border-left: 3px solid #fbbf24;
+    border-radius: 2px; position: relative;
+  }
+  .type-name-row .l {
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #94a3b8; letter-spacing: 0.2em; margin-bottom: 4px;
+  }
+  .type-name-row .v {
+    font-size: clamp(20px, 5vw, 28px); font-weight: 900;
+    color: #fbbf24;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+  }
+
+  /* 3軸レーダー */
+  .radar-card {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.95), rgba(15, 4, 10, 0.95));
+    border: 1px solid #4a1030; border-radius: 2px;
+    padding: 22px 22px; margin: 18px 0; text-align: center;
+  }
+  .radar-card-title {
+    font-family: 'Orbitron', sans-serif; font-size: 11px;
+    color: #f9a8d4; letter-spacing: 0.25em; margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .radar-svg {
+    max-width: 320px; width: 100%; height: auto;
+    margin: 0 auto; display: block;
+  }
+  .axis-scores {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    margin-top: 14px;
+  }
+  @media (max-width: 480px) { .axis-scores { grid-template-columns: 1fr; } }
+  .axis-score-cell {
+    background: #0a0a0f; border: 1px solid #4a1030;
+    border-radius: 2px; padding: 12px 10px; text-align: center;
+    position: relative;
+  }
+  .axis-score-cell.top { border-color: #fbbf24; }
+  .axis-score-cell.top::before {
+    content: '⚠ 主要因'; position: absolute; top: -10px; left: 50%;
+    transform: translateX(-50%); background: #fbbf24; color: #0a0a0f;
+    padding: 2px 8px; font-family: 'Orbitron', sans-serif;
+    font-size: 9px; font-weight: 900; letter-spacing: 0.1em;
+    border-radius: 2px; white-space: nowrap;
+  }
+  .axis-score-cell .name {
+    font-size: 11px; color: #94a3b8; margin-bottom: 4px;
+  }
+  .axis-score-cell.A .name { color: #f9a8d4; }
+  .axis-score-cell.B .name { color: #d8b4fe; }
+  .axis-score-cell.C .name { color: #fca5a5; }
+  .axis-score-cell .val {
+    font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 800;
+    color: #f1f5f9; line-height: 1;
+  }
+  .axis-score-cell.A .val { color: #f472b6; text-shadow: 0 0 10px rgba(244, 114, 182, 0.3); }
+  .axis-score-cell.B .val { color: #c084fc; text-shadow: 0 0 10px rgba(192, 132, 252, 0.3); }
+  .axis-score-cell.C .val { color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+  .axis-score-cell .denom { font-size: 11px; color: #475569; }
+
+  /* 感情コスト */
+  .cost-card {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(244, 114, 182, 0.04));
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 2px; padding: 22px 22px; margin: 18px 0;
+  }
+  .cost-title {
+    font-size: 15px; font-weight: 900; color: #fbbf24; margin-bottom: 14px;
+  }
+  .cost-main {
+    text-align: center; padding: 18px 14px;
+    background: #0a0a0f; border-radius: 2px; margin-bottom: 14px;
+  }
+  .cost-main .l { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .cost-main .v {
+    font-family: 'Orbitron', sans-serif; font-size: 38px; font-weight: 900;
+    color: #fbbf24; text-shadow: 0 0 24px rgba(251, 191, 36, 0.5);
+    line-height: 1;
+  }
+  .cost-main .v .unit { font-size: 14px; color: #94a3b8; margin-left: 4px; }
+  .cost-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  }
+  @media (max-width: 480px) { .cost-grid { grid-template-columns: 1fr; } }
+  .cost-cell {
+    background: #0a0a0f; border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 2px; padding: 14px 12px; text-align: center;
+  }
+  .cost-cell .icon { font-size: 22px; line-height: 1; margin-bottom: 4px; }
+  .cost-cell .lbl { font-size: 10.5px; color: #94a3b8; margin-bottom: 4px; }
+  .cost-cell .v {
+    font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 800;
+    color: #fbbf24;
+  }
+  .cost-cell .v .small { font-size: 12px; color: #94a3b8; }
+
+  /* パターン解説 */
+  .pattern-card {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.98), rgba(15, 4, 10, 0.98));
+    border: 1px solid #f472b6; border-radius: 2px;
+    padding: 24px 22px; margin: 18px 0; position: relative;
+  }
+  .pattern-card.type-B { border-color: #c084fc; }
+  .pattern-card.type-C { border-color: #ef4444; }
+  .pattern-title {
+    font-size: 18px; font-weight: 900; color: #f472b6; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pattern-card.type-B .pattern-title { color: #c084fc; }
+  .pattern-card.type-C .pattern-title { color: #ef4444; }
+  .pattern-section {
+    margin-bottom: 14px;
+  }
+  .pattern-section:last-child { margin-bottom: 0; }
+  .pattern-section-title {
+    font-size: 12px; font-weight: 800; color: #f9a8d4;
+    margin-bottom: 6px; letter-spacing: 0.05em;
+  }
+  .pattern-card.type-B .pattern-section-title { color: #d8b4fe; }
+  .pattern-card.type-C .pattern-section-title { color: #fca5a5; }
+  .pattern-section-text {
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.8;
+    background: #0a0a0f; padding: 12px 14px;
+    border-radius: 2px; border-left: 2px solid #f472b6;
+  }
+  .pattern-card.type-B .pattern-section-text { border-left-color: #c084fc; }
+  .pattern-card.type-C .pattern-section-text { border-left-color: #ef4444; }
+  .pattern-section.action {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: rgba(251, 191, 36, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 2px;
+  }
+  .pattern-section.action .pattern-section-title {
+    color: #fbbf24; font-size: 13px; margin-bottom: 6px;
+  }
+  .pattern-section.action .pattern-section-text {
+    background: transparent; border-left: none; padding: 0;
+    color: #fde68a; font-weight: 600;
+  }
+  .pattern-section-list { list-style: none; padding: 0; margin-top: 4px; }
+  .pattern-section-list li {
+    padding: 6px 0 6px 18px; position: relative;
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.6;
+  }
+  .pattern-section-list li::before {
+    content: '→'; position: absolute; left: 0; color: #f472b6;
+  }
+  .pattern-card.type-B .pattern-section-list li::before { color: #c084fc; }
+  .pattern-card.type-C .pattern-section-list li::before { color: #ef4444; }
+
+  /* タイムライン */
+  .timeline-card {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.95), rgba(15, 4, 10, 0.95));
+    border: 1px solid #4a1030; border-radius: 2px;
+    padding: 22px 22px; margin: 18px 0;
+  }
+  .timeline-title {
+    font-size: 15px; font-weight: 900; color: #f472b6; margin-bottom: 14px;
+  }
+  .timeline-row {
+    display: grid; grid-template-columns: 110px 1fr; gap: 12px;
+    padding: 12px 14px;
+    background: #0a0a0f; border-left: 3px solid #f472b6;
+    border-radius: 2px; margin-bottom: 8px;
+  }
+  @media (max-width: 480px) { .timeline-row { grid-template-columns: 1fr; gap: 4px; } }
+  .timeline-row .period {
+    font-family: 'Orbitron', sans-serif; font-size: 11px; color: #f9a8d4;
+    font-weight: 800; letter-spacing: 0.05em;
+  }
+  .timeline-row .desc {
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.7;
+  }
+  .timeline-row.medium { border-left-color: #f97316; }
+  .timeline-row.medium .period { color: #fdba74; }
+  .timeline-row.long { border-left-color: #ef4444; }
+  .timeline-row.long .period { color: #fca5a5; }
+
+  /* 統計 */
+  .stat-card {
+    background: linear-gradient(180deg, rgba(24, 8, 15, 0.95), rgba(15, 4, 10, 0.95));
+    border: 1px solid #4a1030; border-radius: 2px;
+    padding: 22px 22px; margin: 18px 0;
+  }
+  .stat-title {
+    font-family: 'Orbitron', sans-serif; font-size: 11px; color: #f9a8d4;
+    letter-spacing: 0.25em; margin-bottom: 14px; text-transform: uppercase;
+  }
+  .stat-list { list-style: none; padding: 0; }
+  .stat-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px;
+    background: #0a0a0f; border-left: 2px solid #f472b6;
+    border-radius: 2px; margin-bottom: 6px;
+    font-size: 12.5px; color: #cbd5e1; gap: 8px;
+  }
+  .stat-list li .stat-v {
+    font-family: 'Orbitron', sans-serif; font-weight: 800; color: #f472b6;
+    flex-shrink: 0;
+  }
+  .stat-conclusion {
+    margin-top: 12px; padding: 12px 14px;
+    background: rgba(244, 114, 182, 0.06); border-left: 3px solid #f472b6;
+    border-radius: 2px;
+    font-size: 12.5px; color: #f9a8d4; line-height: 1.7;
+  }
+  .stat-conclusion strong { color: #fbbf24; }
+
+  /* 愛着スタイル誘導 */
+  .upsell-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(244, 114, 182, 0.04));
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    border-radius: 2px; padding: 22px 22px; margin: 18px 0;
+  }
+  .upsell-title {
+    font-size: 14px; font-weight: 900; color: #818cf8;
+    margin-bottom: 8px;
+  }
+  .upsell-body {
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.8; margin-bottom: 14px;
+  }
+  .upsell-body strong { color: #818cf8; }
+  .upsell-list {
+    list-style: none; padding: 0; margin-bottom: 14px;
+  }
+  .upsell-list li {
+    padding: 4px 0 4px 18px; position: relative;
+    font-size: 12px; color: #cbd5e1; line-height: 1.6;
+  }
+  .upsell-list li::before {
+    content: '・'; position: absolute; left: 4px; color: #818cf8;
+  }
+  .upsell-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff; padding: 12px 24px;
+    border-radius: 2px; text-decoration: none;
+    font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.1em; transition: all 0.25s;
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.4);
+  }
+  .upsell-btn:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(99, 102, 241, 0.6); }
+
+  /* シェア */
+  .share-section {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.10), rgba(192, 132, 252, 0.04));
+    border: 1px solid rgba(244, 114, 182, 0.3);
+    border-radius: 2px; padding: 22px 20px; margin: 18px 0; text-align: center;
+  }
+  .share-title {
+    font-family: 'Orbitron', sans-serif; font-size: 11px;
+    color: #f9a8d4; letter-spacing: 0.2em; margin-bottom: 8px;
+  }
+  .share-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+  }
+  .share-btn {
+    background: #15060e; border: 1px solid #4a1030; color: #cbd5e1;
+    padding: 13px 12px; border-radius: 2px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.22s; font-family: inherit;
+  }
+  .share-btn:hover { border-color: rgba(244, 114, 182, 0.5); background: #1a0814; }
+
+  /* フッター */
+  footer {
+    text-align: center; padding: 44px 16px 32px;
+    color: #475569; font-size: 11px; line-height: 1.9;
+  }
+  .footer-title {
+    font-family: 'Orbitron', sans-serif; font-size: 13px;
+    color: #f472b6; letter-spacing: 0.15em; margin-bottom: 8px;
+  }
+  .disclaimer-block {
+    background: rgba(244, 114, 182, 0.06);
+    border: 1px solid rgba(244, 114, 182, 0.25); border-left: 3px solid #f472b6;
+    border-radius: 2px; padding: 14px 16px; text-align: left; margin: 18px 0;
+  }
+  .disclaimer-block .ttl {
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #f9a8d4; letter-spacing: 0.2em; margin-bottom: 8px; font-weight: 800;
+  }
+  .disclaimer-block ul { list-style: none; padding: 0; }
+  .disclaimer-block li {
+    font-size: 11px; color: #cbd5e1; padding: 3px 0;
+    padding-left: 14px; position: relative; line-height: 1.6;
+  }
+  .disclaimer-block li::before { content: '・'; position: absolute; left: 0; color: #f472b6; }
+  .sister-section { margin: 28px 0 24px; padding-top: 24px; border-top: 1px solid #4a1030; }
+  .sister-label {
+    font-family: 'Orbitron', sans-serif; font-size: 10px;
+    color: #f472b6; letter-spacing: 0.25em; margin-bottom: 12px;
+  }
+  .sister-link {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #15060e; border: 1px solid #4a1030; border-radius: 2px;
+    padding: 12px 16px; margin-bottom: 8px;
+    color: #cbd5e1; text-decoration: none; transition: all 0.25s;
+    font-size: 12.5px; font-weight: 500; gap: 8px;
+  }
+  .sister-link:hover { border-color: rgba(244, 114, 182, 0.5); color: #f9a8d4; transform: translateX(4px); }
+  .sister-link .arrow { color: #f472b6; font-family: 'Orbitron', sans-serif; }
+  .sister-link .price {
+    font-size: 10px; background: rgba(244, 114, 182, 0.15); color: #f9a8d4;
+    padding: 2px 6px; border-radius: 2px; font-weight: 800;
+    font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em;
+  }
+  .sister-link .price.free { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+  .sister-link.current { opacity: 0.5; cursor: default; }
+  .sister-link.current:hover { transform: none; }
+  .note-link { margin-top: 16px; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 0.1em; }
+  .note-link a {
+    color: #f9a8d4; text-decoration: none;
+    border-bottom: 1px solid rgba(249, 168, 212, 0.3); padding-bottom: 1px;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #f472b6, #c084fc); color: #fff;
+    padding: 12px 24px; border-radius: 2px;
+    font-weight: 800; font-size: 12px;
+    box-shadow: 0 8px 32px rgba(244, 114, 182, 0.5);
+    opacity: 0; transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none; z-index: 100;
+    letter-spacing: 0.05em; font-family: 'Orbitron', sans-serif;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="boot-overlay" id="bootOverlay">
+  <div class="pre-title">DEPENDENCY SCAN</div>
+  <div class="pre-sub">▸ ANALYZING EMOTIONAL PATTERN ◂</div>
+</div>
+
+<div class="container">
+
+  <header class="header">
+    <div class="header-badges">
+      <span class="free-badge">💜 FREE TOOL</span>
+      <span class="series-tag">RELATIONSHIP · 04</span>
+    </div>
+    <h1>
+      <span class="h1-line1">DEPENDENCY SCAN</span>
+      <span class="h1-line2">恋愛依存度診断</span>
+    </h1>
+    <p class="catchphrase">「普通の恋愛だと思ってる」人の<br><strong style="color:#fbbf24;">87%が依存域に入っています。</strong></p>
+    <p class="subcopy">依存の「種類」を測ることで、繰り返すパターンの正体がわかる。</p>
+    <div class="header-note">
+      ⚠️ 依存していることが<strong>「悪い」ではありません</strong><br>
+      知ることが、変えるための<strong>第一歩</strong>です
+    </div>
+  </header>
+
+  <!-- ライブスコア -->
+  <div class="live-score">
+    <span class="lbl">▸ LIVE SCORE</span>
+    <div class="mini-bar"><div class="mini-fill" id="miniFill"></div></div>
+    <span class="mini-val"><span id="miniVal">--</span><span>/100</span></span>
+  </div>
+
+  <!-- 進捗バー -->
+  <div class="progress-fixed">
+    <div class="progress-info">
+      <span>DIAGNOSIS PROGRESS</span>
+      <span class="pct"><span id="progressCount">0</span> / 30 質問</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- PHASE 01 -->
+  <section class="section">
+    <div class="step-label">PHASE 01 · 基本情報</div>
+    <div class="section-title">あなたの状況</div>
+
+    <div class="field">
+      <div class="field-label"><span>現在の状況</span><span class="req">必須</span></div>
+      <div class="btn-grid col-2" id="statusGrid">
+        <button class="opt-btn active" data-st="交際中">💑 交際中</button>
+        <button class="opt-btn" data-st="失恋">💔 失恋・引きずってる</button>
+        <button class="opt-btn" data-st="片思い">🌸 片思い中</button>
+        <button class="opt-btn" data-st="繰り返し">🔄 別れる繰り返し</button>
+        <button class="opt-btn" data-st="独身">🆓 今は誰もいない</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>恋愛の経験</span><span class="req">必須</span></div>
+      <div class="btn-grid col-2" id="expGrid">
+        <button class="opt-btn active" data-ex="1-2">🌱 交際1〜2回</button>
+        <button class="opt-btn" data-ex="3-5">💫 交際3〜5回</button>
+        <button class="opt-btn" data-ex="6+">💜 交際6回以上</button>
+        <button class="opt-btn" data-ex="少ない">❓ 経験少ない・ない</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 02 -->
+  <section class="section">
+    <div class="step-label">PHASE 02 · 3軸の依存度（30問）</div>
+    <div class="section-title">当てはまる度合いを5段階で選択</div>
+    <div class="hint" style="margin-bottom: 14px; font-size: 11.5px;">
+      <strong style="color:#f9a8d4;">A:相手依存</strong> /
+      <strong style="color:#d8b4fe;">B:恋愛依存</strong> /
+      <strong style="color:#fca5a5;">C:別れ恐怖</strong> の3軸を測定します。
+    </div>
+    <div id="questionsContainer"></div>
+  </section>
+
+  <!-- PHASE 03 -->
+  <section class="section">
+    <div class="step-label">PHASE 03 · 感情コスト測定</div>
+    <div class="section-title">数値化フェーズ</div>
+
+    <div class="field">
+      <div class="field-label"><span>1日に相手のことを考える時間</span><span class="req">必須</span></div>
+      <div class="big-num-display">
+        <span class="big-num"><span id="thinkVal">2</span><span class="unit">時間/日</span></span>
+      </div>
+      <input type="range" id="thinkSlider" min="0" max="12" step="0.5" value="2">
+      <div class="slider-marks"><span>0h</span><span>6h</span><span>12h</span></div>
+      <div class="live-preview">
+        <span class="lbl">起きている時間の</span>
+        <span class="val"><span id="thinkPct">12.5</span>% を相手に使ってる</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>1日にスマホ確認（返信・既読）する回数</span><span class="req">必須</span></div>
+      <div class="big-num-display">
+        <span class="big-num"><span id="phoneVal">10</span><span class="unit">回/日</span></span>
+      </div>
+      <input type="range" id="phoneSlider" min="0" max="100" step="1" value="10">
+      <div class="slider-marks"><span>0回</span><span>50回</span><span>100回</span></div>
+      <div class="live-preview">
+        <span class="lbl">1回30秒として、年間</span>
+        <span class="val"><span id="phoneAnnual">30</span>時間/年 スマホ確認</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>感情の浮き沈みの激しさ（相手の言動による）</span><span class="req">必須</span></div>
+      <div class="big-num-display">
+        <span class="big-num"><span id="emoVal">5</span><span class="unit">/10</span></span>
+      </div>
+      <input type="range" id="emoSlider" min="0" max="10" step="1" value="5">
+      <div class="slider-marks"><span>0 影響なし</span><span>5</span><span>10 1日変わる</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>恋愛以外に使えているエネルギー</span><span class="req">必須</span></div>
+      <div class="big-num-display">
+        <span class="big-num"><span id="energyVal">60</span><span class="pct">%</span></span>
+      </div>
+      <input type="range" id="energySlider" min="0" max="100" step="1" value="60">
+      <div class="slider-marks"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="live-preview">
+        <span class="lbl">恋愛が占める割合</span>
+        <span class="val"><span id="otherPct">40</span>% が恋愛に消費</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 計算ボタン -->
+  <div class="cta-wrap" id="ctaWrap">
+    <button class="cta-btn" id="calcBtn" disabled>▶ 依存度を診断する</button>
+    <div class="cta-required" id="ctaRequired">※ 30問すべて回答してください（残り <span id="remainQ">30</span> 問）</div>
+  </div>
+
+  <!-- 結果エリア -->
+  <div id="resultArea">
+
+    <!-- ① メインスコア -->
+    <div class="result-block">
+      <div class="main-card" id="mainCard">
+        <div class="main-card-title">▸ DEPENDENCY ANALYSIS COMPLETE</div>
+        <div class="main-card-sub">あなたの恋愛依存スコア</div>
+        <div class="main-score" id="mainScore">0<span class="denom">/100</span></div>
+        <div class="level-tag" id="levelTag">---</div>
+        <div class="type-name-row">
+          <div class="l">▸ 依存タイプ</div>
+          <div class="v">「<span id="typeName">---</span>」</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 3軸レーダー -->
+    <div class="result-block">
+      <div class="radar-card">
+        <div class="radar-card-title">▸ 3-AXIS DEPENDENCY MAP</div>
+        <svg class="radar-svg" id="radarSvg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- JS生成 -->
+        </svg>
+        <div class="axis-scores" id="axisScores"></div>
+      </div>
+    </div>
+
+    <!-- ③ 感情コスト -->
+    <div class="result-block">
+      <div class="cost-card">
+        <div class="cost-title">💭 あなたの年間感情コスト</div>
+        <div class="cost-main">
+          <div class="l">1日 <span id="costThinkH">2</span>時間 × 365日</div>
+          <div class="v">
+            <span id="costAnnualH">730</span><span class="unit">時間/年</span>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:6px;">
+            ※ スマホ確認時間（<span id="costPhoneH">30</span>時間）も加えると <strong style="color:#fbbf24;"><span id="costTotal">760</span>時間</strong>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
+          🕐 <strong style="color:#fbbf24;">その時間で何ができたか</strong>
+        </div>
+        <div class="cost-grid">
+          <div class="cost-cell">
+            <div class="icon">📚</div>
+            <div class="lbl">本が読めた</div>
+            <div class="v"><span id="costBooks">95</span><span class="small">冊</span></div>
+          </div>
+          <div class="cost-cell">
+            <div class="icon">💴</div>
+            <div class="lbl">副業で稼げた</div>
+            <div class="v">¥<span id="costMoney">38</span><span class="small">万</span></div>
+          </div>
+          <div class="cost-cell">
+            <div class="icon">✈️</div>
+            <div class="lbl">旅行できた</div>
+            <div class="v"><span id="costTravel">95</span><span class="small">日</span></div>
+          </div>
+        </div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:10px;">※ 1時間 = ¥500の価値として計算（最低時給ベース）</div>
+      </div>
+    </div>
+
+    <!-- ④ パターン解説 -->
+    <div class="result-block">
+      <div class="pattern-card" id="patternCard">
+        <div class="pattern-title" id="patternTitle">---</div>
+        <div class="pattern-section">
+          <div class="pattern-section-title">▸ あなたの状態</div>
+          <div class="pattern-section-text" id="patternState">---</div>
+        </div>
+        <div class="pattern-section">
+          <div class="pattern-section-title">▸ 起きやすいこと</div>
+          <ul class="pattern-section-list" id="patternHappens"></ul>
+        </div>
+        <div class="pattern-section">
+          <div class="pattern-section-title">▸ なぜそうなるのか</div>
+          <div class="pattern-section-text" id="patternWhy">---</div>
+        </div>
+        <div class="pattern-section">
+          <div class="pattern-section-title">▸ あなたの強み</div>
+          <div class="pattern-section-text" id="patternStrength">---</div>
+        </div>
+        <div class="pattern-section action">
+          <div class="pattern-section-title">💡 次の恋愛で変えるべき1つのこと</div>
+          <div class="pattern-section-text" id="patternAction">---</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ タイムライン（スコア60以上） -->
+    <div class="result-block" id="timelineBlock" style="display:none;">
+      <div class="timeline-card">
+        <div class="timeline-title">📅 依存度が高い状態が続くと起きやすいこと</div>
+        <div class="timeline-row">
+          <div class="period">短期（1〜3ヶ月）</div>
+          <div class="desc">相手への過剰な要求・確認が増える。相手が「重い」と感じ始める。</div>
+        </div>
+        <div class="timeline-row medium">
+          <div class="period">中期（3〜6ヶ月）</div>
+          <div class="desc">感情の消耗で、仕事・友人関係に影響が出る。相手との関係が不安定になる。</div>
+        </div>
+        <div class="timeline-row long">
+          <div class="period">長期（6ヶ月以上）</div>
+          <div class="desc">同じパターンの恋愛を繰り返す。恋愛が終わるたびに自己肯定感が下がっていく。</div>
+        </div>
+        <div style="margin-top: 12px; padding: 10px 14px; background: rgba(34, 197, 94, 0.06); border-left: 3px solid #22c55e; border-radius: 2px; font-size: 11.5px; color: #86efac; line-height: 1.7;">
+          ✓ このパターンを<strong style="color:#fff;">知る</strong>と、変えるポイントが見える
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑥ 統計 -->
+    <div class="result-block">
+      <div class="stat-card">
+        <div class="stat-title">▸ JAPAN DEPENDENCY STATS · 日本の恋愛依存データ</div>
+        <ul class="stat-list">
+          <li>恋愛依存傾向あり（軽度〜深刻）<span class="stat-v">推定 87%</span></li>
+          <li>「自分は依存していない」と思っている<span class="stat-v">推定 71%</span></li>
+          <li>恋愛依存が仕事に影響した経験あり<span class="stat-v">推定 43%</span></li>
+        </ul>
+        <div class="stat-conclusion">
+          → 「依存していることに<strong>気づかない人</strong>が最も多い」。<br>
+          あなたは<strong>すでに気づいている</strong>側にいます。
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑦ 愛着スタイル誘導 -->
+    <div class="result-block">
+      <div class="upsell-card">
+        <div class="upsell-title">💡 さらに深い原因を知りたい方へ</div>
+        <div class="upsell-body">
+          恋愛依存の根本原因の多くは <strong>「愛着スタイル」</strong> にあります。<br>
+          幼少期に形成された「心の防衛プログラム」が、今の恋愛パターンを作っているのです。
+        </div>
+        <ul class="upsell-list">
+          <li>あなたの愛着スタイルを2軸座標で可視化</li>
+          <li>恋愛・職場・家族の3ゾーン別スコア</li>
+          <li>パートナーとの組み合わせ診断（10パターン）</li>
+          <li>「獲得された安定型」への変化ロードマップ</li>
+        </ul>
+        <a class="upsell-btn" href="../aichaku_style_complete/index.html">🌸 愛着スタイル完全診断（¥500）</a>
+      </div>
+    </div>
+
+    <!-- ⑧ 免責 -->
+    <div class="result-block">
+      <div class="upsell-card" style="background: rgba(34, 197, 94, 0.06); border-color: rgba(34, 197, 94, 0.4);">
+        <div class="upsell-title" style="color:#86efac;">💡 このスコアについて</div>
+        <div class="upsell-body">
+          依存度が高い状態には、さまざまな背景があります：
+        </div>
+        <ul class="upsell-list">
+          <li style="--c: #22c55e;">幼少期の愛着形成の影響</li>
+          <li>過去の失恋・トラウマ体験</li>
+          <li>自己肯定感の低さ</li>
+        </ul>
+        <div style="font-size: 12.5px; color: #86efac; line-height: 1.8; margin-top: 12px;">
+          これらは <strong style="color:#fff;">「あなたが弱い」ではなく</strong>、<br>
+          <strong>「そうなる理由がある」</strong> ことを意味します。<br><br>
+          スコアが高く、日常生活への影響が大きい場合は、<br>
+          <strong style="color:#fff;">カウンセラー・心理士への相談</strong> も選択肢です。
+        </div>
+      </div>
+    </div>
+
+    <!-- シェア -->
+    <div class="result-block">
+      <div class="share-section">
+        <div class="share-title">▸ SHARE</div>
+        <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.7;">
+          同じパターンに悩む友達にも届きますように。
+        </div>
+        <div class="share-row">
+          <button class="share-btn" id="copyBtn">📋 結果をコピー</button>
+          <button class="share-btn" id="tweetBtn">𝕏 でシェア</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-title">▸ TAKUMA</div>
+    <div style="font-size:11px;color:#64748b;margin-bottom:16px;line-height:1.8;">人生を数値化するメディア</div>
+
+    <div class="disclaimer-block">
+      <div class="ttl">⚠ DISCLAIMER · 免責事項</div>
+      <ul>
+        <li>このツールは自己理解のためのものです</li>
+        <li>医療的な診断・治療を目的としていません</li>
+        <li>依存傾向が日常生活に大きく影響している場合は、カウンセラー・心理士・医療機関への相談をお勧めします</li>
+        <li>最終的な判断は必ずご自身でお願いします</li>
+      </ul>
+    </div>
+
+    <div class="sister-section">
+      <div class="sister-label">▸ RELATIONSHIP SERIES</div>
+      <a class="sister-link" href="../partner_uwaki_score/index.html">
+        <span>🔍 パートナーの行動変化 浮気確率スコア</span>
+        <span class="price free">無料</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="sister-link" href="../line_ondosa_shindan/index.html">
+        <span>🌡️ LINE温度差診断</span>
+        <span class="price free">無料</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="sister-link" href="../wakareru_yochou_score/index.html">
+        <span>💔 別れの予兆スコア診断</span>
+        <span class="price free">無料</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="sister-link current">
+        <span>💜 恋愛依存度診断（このツール）</span>
+        <span class="price free">無料</span>
+        <span class="arrow">●</span>
+      </a>
+      <a class="sister-link" href="../aichaku_style_complete/index.html">
+        <span>🌸 愛着スタイル 完全診断</span>
+        <span class="price">¥500</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="note-link">
+      <a href="https://note.com/nissy1007" target="_blank" rel="noopener">▷ note.com/nissy1007</a>
+    </div>
+    <div style="margin-top:14px;font-size:10px;color:#475569;">© Love Dependency Diagnosis · Relationship Series</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">COPIED</div>
+
+<script>
+'use strict';
+
+/* ========== 質問データ ========== */
+const QUESTIONS = [
+  // 軸A: 相手依存
+  { axis: 'A', num: 1,  text: '返信が来ないと、なぜか来ないのか理由を考えてしまう' },
+  { axis: 'A', num: 2,  text: '相手のSNSを何度もチェックしてしまう' },
+  { axis: 'A', num: 3,  text: '「もしかして他の人と会ってる？」と根拠なく不安になる' },
+  { axis: 'A', num: 4,  text: '相手の行動・予定を把握していないと落ち着かない' },
+  { axis: 'A', num: 5,  text: '相手が自分以外の人と楽しそうにしていると嫉妬や不安を感じる' },
+  { axis: 'A', num: 6,  text: '相手の気分・機嫌に自分の気持ちが左右される' },
+  { axis: 'A', num: 7,  text: '「重い」と言われたことがある、または言われそうで怖い' },
+  { axis: 'A', num: 8,  text: '別れを言い出せない・無理をして付き合い続けたことがある' },
+  { axis: 'A', num: 9,  text: '相手に変わってほしいと思い、変えようとした経験がある' },
+  { axis: 'A', num: 10, text: '好きな人のことが頭から離れない時間が長い' },
+  // 軸B: 恋愛自体への依存
+  { axis: 'B', num: 11, text: '恋人がいない期間、なんとなく空虚・退屈に感じる' },
+  { axis: 'B', num: 12, text: '失恋直後に、すぐ次の恋愛を探し始めることが多い' },
+  { axis: 'B', num: 13, text: '恋人がいる状態が「普通」で、いない状態が「欠けている」感覚がある' },
+  { axis: 'B', num: 14, text: '好きな人ができると、他のことへの集中力が落ちる' },
+  { axis: 'B', num: 15, text: '「恋愛していない自分」を想像すると少し寂しくなる' },
+  { axis: 'B', num: 16, text: 'ときめきや興奮のある恋愛を求めすぎて、安定を退屈に感じたことがある' },
+  { axis: 'B', num: 17, text: '恋愛のことを考えている時間が、1日の中でかなり多い' },
+  { axis: 'B', num: 18, text: '交際相手への気持ちが冷めると、その人への興味がほぼゼロになる' },
+  { axis: 'B', num: 19, text: '「好きかどうかわからない」状態が続くととても不安になる' },
+  { axis: 'B', num: 20, text: '恋愛の話・恋愛映画・恋愛SNSに強く惹かれる・見てしまう' },
+  // 軸C: 別れ恐怖
+  { axis: 'C', num: 21, text: '「別れ」という言葉や状況が他の人より怖く感じる' },
+  { axis: 'C', num: 22, text: '別れを告げられる前に、自分から試すような行動をしてしまう' },
+  { axis: 'C', num: 23, text: '相手に嫌われるのが怖くて、本音を言えないことがある' },
+  { axis: 'C', num: 24, text: '「一人でいること」が、苦手・怖い' },
+  { axis: 'C', num: 25, text: '付き合いたくない・好きじゃないと思っても、断れずに交際したことがある' },
+  { axis: 'C', num: 26, text: '「この人しかいない」と思い込んで、客観的な判断ができなくなった経験' },
+  { axis: 'C', num: 27, text: '不満があっても波風を立てたくなくて黙っていることが多い' },
+  { axis: 'C', num: 28, text: '別れた後、自分を責め続ける期間が長い' },
+  { axis: 'C', num: 29, text: '「好かれているか確かめたくて」わざと試すような行動をしたことがある' },
+  { axis: 'C', num: 30, text: '誰かに必要とされていないと自分の価値が下がる気がする' },
+];
+
+const AXIS_NAMES = {
+  A: '💜 相手依存',
+  B: '💫 恋愛自体への依存',
+  C: '💔 別れ恐怖',
+};
+
+const state = {
+  status: '交際中', exp: '1-2',
+  answers: {}, // {1: 5, 2: 3, ...}
+  think: 2, phone: 10, emo: 5, energy: 60,
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* 質問描画 */
+function renderQuestions() {
+  const c = $('#questionsContainer');
+  let html = '';
+  let prevAxis = null;
+  QUESTIONS.forEach(q => {
+    if (q.axis !== prevAxis) {
+      const count = QUESTIONS.filter(qq => qq.axis === q.axis).length;
+      const axCls = q.axis === 'B' ? 'axis-b' : q.axis === 'C' ? 'axis-c' : '';
+      html += `<div class="axis-divider ${axCls}">
+        <div class="axis-name">${AXIS_NAMES[q.axis]}</div>
+        <div class="axis-count">${count}問</div>
+      </div>`;
+      prevAxis = q.axis;
+    }
+    const axCls = 'axis-' + q.axis;
+    html += `
+      <div class="question-card ${axCls}" data-num="${q.num}">
+        <div class="q-header">
+          <span class="q-num ${axCls}">Q${q.num} · ${q.axis}</span>
+        </div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-rating">
+          ${[1,2,3,4,5].map(v => `<button class="q-rating-btn" data-q="${q.num}" data-v="${v}">${v}</button>`).join('')}
+        </div>
+        <div class="q-rating-labels">
+          <span>全くない</span><span>あまり</span><span>どちらでも</span><span>やや</span><span>非常に</span>
+        </div>
+      </div>
+    `;
+  });
+  c.innerHTML = html;
+  c.querySelectorAll('.q-rating-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const num = parseInt(btn.dataset.q, 10);
+      const val = parseInt(btn.dataset.v, 10);
+      state.answers[num] = val;
+      btn.closest('.q-rating').querySelectorAll('.q-rating-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      btn.closest('.question-card').classList.add('answered');
+      updateProgress();
+      updateLivePreview();
+    });
+  });
+}
+
+function updateProgress() {
+  const answered = Object.keys(state.answers).length;
+  const pct = (answered / 30) * 100;
+  $('#progressCount').textContent = answered;
+  $('#progressFill').style.width = pct + '%';
+  $('#remainQ').textContent = 30 - answered;
+  const btn = $('#calcBtn');
+  if (answered === 30) {
+    btn.disabled = false;
+    $('#ctaRequired').style.display = 'none';
+  } else {
+    btn.disabled = true;
+    $('#ctaRequired').style.display = '';
+  }
+}
+
+/* 入力イベント */
+function bindGroup(selector, attr, key) {
+  $$(selector + ' .opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$(selector + ' .opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state[key] = btn.dataset[attr];
+    });
+  });
+}
+bindGroup('#statusGrid', 'st', 'status');
+bindGroup('#expGrid', 'ex', 'exp');
+
+/* スライダー */
+function bindSlider(id, key, callback) {
+  const s = $('#' + id);
+  s.addEventListener('input', () => {
+    state[key] = parseFloat(s.value);
+    callback();
+    updateLivePreview();
+  });
+}
+bindSlider('thinkSlider', 'think', () => {
+  $('#thinkVal').textContent = state.think;
+  $('#thinkPct').textContent = Math.round(state.think / 16 * 100 * 10) / 10;
+});
+bindSlider('phoneSlider', 'phone', () => {
+  $('#phoneVal').textContent = state.phone;
+  $('#phoneAnnual').textContent = Math.round(state.phone * 0.5 / 60 * 365);
+});
+bindSlider('emoSlider', 'emo', () => {
+  $('#emoVal').textContent = state.emo;
+});
+bindSlider('energySlider', 'energy', () => {
+  $('#energyVal').textContent = state.energy;
+  $('#otherPct').textContent = 100 - state.energy;
+});
+
+/* ライブプレビュー */
+function updateLivePreview() {
+  const r = calc();
+  $('#miniVal').textContent = r.totalScore;
+  $('#miniFill').style.width = r.totalScore + '%';
+}
+
+/* 計算 */
+function calc() {
+  let sumA = 0, sumB = 0, sumC = 0;
+  QUESTIONS.forEach(q => {
+    const v = state.answers[q.num] || 0;
+    if (q.axis === 'A') sumA += v;
+    else if (q.axis === 'B') sumB += v;
+    else sumC += v;
+  });
+  const scoreA = Math.round(sumA / 50 * 100);
+  const scoreB = Math.round(sumB / 50 * 100);
+  const scoreC = Math.round(sumC / 50 * 100);
+  const totalScore = Math.round(scoreA * 0.40 + scoreB * 0.30 + scoreC * 0.30);
+
+  // 感情コスト
+  const annualThinkHours = state.think * 365;
+  const annualPhoneHours = Math.round(state.phone * 0.5 / 60 * 365);
+  const annualCostTotal = Math.round(annualThinkHours + annualPhoneHours);
+  const emoCostScore = Math.min(100,
+    (state.think / 12) * 40 +
+    (state.phone / 100) * 30 +
+    (state.emo / 10) * 20 +
+    ((100 - state.energy) / 100) * 10
+  );
+  const lifeLossScore = Math.round(totalScore * 0.6 + emoCostScore * 0.4);
+
+  // タイプ判定
+  const sortedAxes = [
+    { axis: 'A', score: scoreA },
+    { axis: 'B', score: scoreB },
+    { axis: 'C', score: scoreC },
+  ].sort((a, b) => b.score - a.score);
+  const top = sortedAxes[0];
+  const second = sortedAxes[1];
+
+  // パターン名
+  let patternKey;
+  if (top.score < 40 && second.score < 40 && sortedAxes[2].score < 40) {
+    patternKey = 'stable';
+  } else if (top.score >= 60 && second.score >= 60 && sortedAxes[2].score >= 60) {
+    patternKey = 'all_high';
+  } else if (top.score >= 60 && second.score >= 50) {
+    patternKey = top.axis + second.axis;
+    const sorted = patternKey.split('').sort().join('');
+    patternKey = sorted;
+  } else {
+    patternKey = top.axis;
+  }
+
+  return {
+    sumA, sumB, sumC, scoreA, scoreB, scoreC,
+    totalScore, emoCostScore, lifeLossScore,
+    annualThinkHours, annualPhoneHours, annualCostTotal,
+    topAxis: top.axis, patternKey,
+    sortedAxes,
+  };
+}
+
+/* レベル判定 */
+function getLevel(score) {
+  if (score < 21) return { lv: 'stable', label: '💚 安定圏', msg: '依存傾向は低い状態です' };
+  if (score < 41) return { lv: 'light', label: '🔵 軽度', msg: '一部に依存傾向が見られます' };
+  if (score < 61) return { lv: 'mid', label: '🟡 中度', msg: '依存のパターンが複数出ています' };
+  if (score < 80) return { lv: 'high', label: '🟠 高度', msg: '依存が関係性に影響している可能性' };
+  return { lv: 'critical', label: '🔴 深刻', msg: '依存が日常生活に大きな影響を与えています' };
+}
+
+/* パターン定義 */
+const PATTERNS = {
+  stable: {
+    name: '比較的安定型', type: 'A',
+    state: '3軸すべてが低めで、現時点では依存傾向が少ない状態です。健康的な恋愛関係を保ちやすいタイプです。',
+    happens: [
+      '感情の浮き沈みが少ない',
+      '相手の行動に左右されにくい',
+      '自分の時間も大切にできる',
+    ],
+    why: '自己肯定感が比較的安定しており、「相手なしでも自分は大丈夫」という感覚を持てているからです。これは「獲得された安定型」の特徴です。',
+    strength: '関係性に依存しすぎず、相手も自分も尊重できる成熟したスタンス。',
+    action: 'この状態を意識的に維持するため、定期的に「自分が楽しいこと」「自分だけの時間」を確保してください。安定は意識して保つもの。',
+  },
+  A: {
+    name: '追いかける型', type: 'A',
+    state: '特定の相手への執着が強い傾向があります。返信1つで気持ちが大きく動くタイプ。',
+    happens: [
+      '返信が遅いだけで不安が増す',
+      '相手の行動・予定を把握したくなる',
+      '「もっと好きでいてほしい」の確認が止まらない',
+      '相手の機嫌に1日の気分が左右される',
+    ],
+    why: '「相手の反応」が自分の感情の安定装置になっているからです。相手のスマホが「基地局」代わりになっている状態です。',
+    strength: '深く愛する力・献身性・観察力の高さ。一度好きになった人を深く理解できる才能。',
+    action: '「返信が来ない = 嫌われた」の思い込みに気づいて立ち止まる練習。<br>返信を待つ間に、自分が楽しめることを1つやる。<br>『相手のため』より『自分のため』の時間を意識的に確保する。',
+  },
+  B: {
+    name: '刺激中毒型', type: 'B',
+    state: '恋愛のドキドキ・ときめきに強く惹かれる傾向があります。安定よりも「動き」を求めるタイプ。',
+    happens: [
+      '安定した関係を「退屈」と感じてしまう',
+      '好きかどうか分からなくなると不安になる',
+      '失恋後、すぐ次の恋愛を探し始める',
+      '恋愛映画・SNSをよく見てしまう',
+    ],
+    why: '恋愛初期の「ドーパミン放出」に脳が慣れていて、その刺激がないと空虚感が出るパターンです。長期関係の「オキシトシン型の愛」への切り替えがうまくいっていない可能性。',
+    strength: '感受性が豊か・恋愛を楽しむ才能・新鮮さを保つ力。',
+    action: '「ドキドキがなくなった = 冷めた」ではなく、<br>「ドキドキがなくなった = 安心できる相手」と<strong>解釈し直す練習</strong>をする。<br>新鮮さを「相手」ではなく「2人の体験」で作ることを意識する。',
+  },
+  C: {
+    name: '孤独恐怖型', type: 'C',
+    state: '「ひとりになること」「見捨てられること」への恐怖が根底にある傾向があります。',
+    happens: [
+      '嫌いじゃないけど断れずに交際を続ける',
+      '本音を言えずに無理をする',
+      '別れた後、自分を長く責め続ける',
+      '「この人しかいない」と思い込んでしまう',
+    ],
+    why: '「一人でいる自分」を「価値のない自分」と無意識に結びつけているパターンです。幼少期の愛着形成にルーツがあることが多いです。',
+    strength: '思いやり・気配り・関係性を続ける忍耐力。',
+    action: 'まず<strong>「一人で完結できる楽しみ」を1つ作る</strong>。<br>恋愛がなくても「充実している自分」の体験が、依存の根本を変えていく。<br>カウンセリングや愛着スタイル診断で根本原因を知ることも選択肢。',
+  },
+  AB: {
+    name: '情熱暴走型', type: 'A',
+    state: '相手依存と恋愛依存の両方が高い、情熱型のタイプです。「全力で恋愛する」エネルギーが強い分、燃え尽きも早い。',
+    happens: [
+      '一気に好きになり、一気に冷める',
+      '恋愛中は他のことに手がつかない',
+      '相手の反応に過剰に反応する',
+      '別れた直後の落差が激しい',
+    ],
+    why: '情熱と執着の両方が高く、脳の報酬系が「恋愛モード」に固定されやすいパターンです。',
+    strength: 'エネルギッシュ・行動力・愛情表現の豊かさ。',
+    action: '<strong>恋愛以外の「自分の軸」を意識的に作る</strong>。<br>仕事・趣味・友人関係を「恋愛と同じくらい大切」と扱う。<br>恋愛中も週1日は「恋愛のことを考えない日」を作る。',
+  },
+  AC: {
+    name: '執着手放せない型', type: 'A',
+    state: '相手依存と別れ恐怖の両方が高い、手放せないタイプです。「失う恐怖」が「執着」を強化しているパターン。',
+    happens: [
+      '別れたくない一心で本音を言えない',
+      '相手の機嫌を読みすぎて消耗する',
+      '別れた後も長く引きずる',
+      '「この人を失ったら終わり」と感じる',
+    ],
+    why: '「相手＝自分の安全基地」になっていて、相手なしの自分が想像できない状態。愛着の不安が強く出ているパターン。',
+    strength: '関係性への深いコミット・忠誠心・忍耐力。',
+    action: '<strong>「相手がいなくても私は大丈夫」を体験する小さなチャレンジ</strong>を始める。<br>1人旅・1人ご飯・新しい趣味など、「相手を頼らない楽しみ」を作る。<br>愛着スタイル診断で根本原因を見るのも有効。',
+  },
+  BC: {
+    name: '恋愛不安型', type: 'B',
+    state: '恋愛自体への依存と別れ恐怖の両方が高い、恋愛に対する全般的不安が強いタイプ。',
+    happens: [
+      '恋人がいないと不安、いると別れが怖い',
+      'いつも何かしらの恋愛の悩みを抱えている',
+      '恋愛のことばかり考えている',
+      '安定しても不安が消えない',
+    ],
+    why: '「恋愛している状態」と「恋愛が安定している状態」の両方への不安があり、常に何かに気を取られているパターン。',
+    strength: '感受性・繊細さ・関係性への真摯さ。',
+    action: '<strong>「恋愛を考えない時間」を意図的に作る</strong>。<br>スマホを別室に置く・友人と会う・趣味に没頭する時間を週に何時間か確保。<br>恋愛が「人生の全て」じゃないことを体感する練習。',
+  },
+  all_high: {
+    name: '全方位依存型', type: 'A',
+    state: '3軸すべてが高い、最も注意が必要な状態です。日常生活への影響が大きく、感情の消耗が激しい可能性。',
+    happens: [
+      '恋愛のことで頭がいっぱい',
+      '相手の言動に振り回されて疲弊',
+      '別れも怖いし、安定も退屈',
+      '感情の浮き沈みが激しい',
+    ],
+    why: '愛着形成・自己肯定感・現在のストレスなど、複数の要因が重なっている可能性があります。一人で抱え込まない方が良い段階。',
+    strength: '愛する力が深い・感情の豊かさ・関係性への真剣さ。',
+    action: '<strong>専門家（カウンセラー・心理士）への相談を強く推奨</strong>します。<br>1人で変えようとせず、サポートを受けながら進めるのが効果的。<br>「愛着スタイル完全診断（¥500）」で根本原因を知るのも第一歩。',
+  },
+};
+
+/* タイプ別ボーダー色 */
+function getTypeClass(patternKey) {
+  if (PATTERNS[patternKey]) {
+    const type = PATTERNS[patternKey].type;
+    if (type === 'B') return 'type-B';
+    if (type === 'C') return 'type-C';
+  }
+  return '';
+}
+
+/* レーダーチャート */
+function renderRadar(r) {
+  const svg = $('#radarSvg');
+  const cx = 160, cy = 145, R = 100;
+  // 三角形の3頂点 (A:上, B:右下, C:左下)
+  const angles = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6];
+  const point = (i, val) => {
+    const a = angles[i];
+    const r = (val / 100) * R;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+
+  let html = '';
+  // グリッド（4段階）
+  for (let g = 1; g <= 4; g++) {
+    const scale = g / 4;
+    const pts = [0, 1, 2].map(i => {
+      const [x, y] = point(i, scale * 100);
+      return `${x},${y}`;
+    }).join(' ');
+    html += `<polygon points="${pts}" fill="none" stroke="#4a1030" stroke-width="0.8" opacity="${0.4 + scale * 0.3}"/>`;
+  }
+  // 軸ライン
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = point(i, 100);
+    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#4a1030" stroke-width="0.8" opacity="0.5"/>`;
+  }
+
+  // 値の三角形
+  const scores = [r.scoreA, r.scoreB, r.scoreC];
+  const valPts = [0, 1, 2].map(i => {
+    const [x, y] = point(i, scores[i]);
+    return `${x},${y}`;
+  }).join(' ');
+  html += `
+    <polygon points="${valPts}" fill="rgba(244, 114, 182, 0.35)" stroke="#f472b6" stroke-width="2.5" stroke-linejoin="round" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="1.2s" fill="freeze" begin="0.3s"/>
+    </polygon>
+  `;
+
+  // 頂点ドット
+  const colors = ['#f472b6', '#c084fc', '#ef4444'];
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = point(i, scores[i]);
+    html += `<circle cx="${x}" cy="${y}" r="0" fill="${colors[i]}" stroke="#0a0a0f" stroke-width="2">
+      <animate attributeName="r" from="0" to="6" dur="0.5s" fill="freeze" begin="${1.0 + i * 0.1}s"/>
+    </circle>`;
+  }
+
+  // ラベル
+  const labels = ['💜 相手依存', '💫 恋愛依存', '💔 別れ恐怖'];
+  const offsets = [[0, -16], [22, 10], [-22, 10]];
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = point(i, 100);
+    const [ox, oy] = offsets[i];
+    html += `<text x="${x + ox}" y="${y + oy}" fill="${colors[i]}" font-size="11" font-weight="700" text-anchor="middle">${labels[i]}</text>`;
+    html += `<text x="${x + ox}" y="${y + oy + 12}" fill="#fbbf24" font-size="10" font-weight="800" text-anchor="middle" font-family="Orbitron">${scores[i]}</text>`;
+  }
+
+  svg.innerHTML = html;
+
+  // 3軸スコア表示
+  const topAxis = r.topAxis;
+  $('#axisScores').innerHTML = `
+    <div class="axis-score-cell A ${topAxis === 'A' ? 'top' : ''}">
+      <div class="name">💜 相手依存</div>
+      <div class="val">${r.scoreA}<span class="denom">/100</span></div>
+    </div>
+    <div class="axis-score-cell B ${topAxis === 'B' ? 'top' : ''}">
+      <div class="name">💫 恋愛依存</div>
+      <div class="val">${r.scoreB}<span class="denom">/100</span></div>
+    </div>
+    <div class="axis-score-cell C ${topAxis === 'C' ? 'top' : ''}">
+      <div class="name">💔 別れ恐怖</div>
+      <div class="val">${r.scoreC}<span class="denom">/100</span></div>
+    </div>
+  `;
+}
+
+/* 結果描画 */
+function renderResults() {
+  const r = calc();
+  const level = getLevel(r.totalScore);
+  const pattern = PATTERNS[r.patternKey] || PATTERNS.A;
+  const typeCls = getTypeClass(r.patternKey);
+
+  // ① メインスコア
+  const mc = $('#mainCard');
+  mc.className = 'main-card lv-' + level.lv;
+  $('#mainScore').className = 'main-score lv-' + level.lv;
+  animateNum($('#mainScore'), r.totalScore, 1500, '<span class="denom">/100</span>');
+  $('#levelTag').className = 'level-tag lv-' + level.lv;
+  $('#levelTag').textContent = level.label;
+  $('#typeName').textContent = pattern.name;
+
+  // ② レーダー
+  renderRadar(r);
+
+  // ③ 感情コスト
+  $('#costThinkH').textContent = state.think;
+  $('#costPhoneH').textContent = r.annualPhoneHours;
+  animateNum($('#costAnnualH'), Math.round(r.annualThinkHours), 1200);
+  animateNum($('#costTotal'), r.annualCostTotal, 1300);
+  animateNum($('#costBooks'), Math.floor(r.annualCostTotal / 8), 1200);
+  animateNum($('#costMoney'), Math.round(r.annualCostTotal * 500 / 10000), 1200);
+  animateNum($('#costTravel'), Math.floor(r.annualCostTotal / 8), 1200);
+
+  // ④ パターン解説
+  const pc = $('#patternCard');
+  pc.className = 'pattern-card ' + typeCls;
+  $('#patternTitle').textContent = `💎 「${pattern.name}」の心の仕組み`;
+  $('#patternState').textContent = pattern.state;
+  $('#patternHappens').innerHTML = pattern.happens.map(h => `<li>${h}</li>`).join('');
+  $('#patternWhy').innerHTML = pattern.why;
+  $('#patternStrength').innerHTML = pattern.strength;
+  $('#patternAction').innerHTML = pattern.action;
+
+  // ⑤ タイムライン（60以上で表示）
+  $('#timelineBlock').style.display = r.totalScore >= 60 ? 'block' : 'none';
+}
+
+function animateNum(el, target, duration, suffix) {
+  const sourceText = String(el.textContent).replace(/[^0-9.-]/g, '');
+  const start = parseFloat(sourceText) || 0;
+  const startTime = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const cur = Math.round(start + (target - start) * eased);
+    if (suffix) {
+      el.innerHTML = `${cur.toLocaleString()}${suffix}`;
+    } else {
+      el.textContent = cur.toLocaleString();
+    }
+    if (t < 1) requestAnimationFrame(step);
+    else {
+      if (suffix) el.innerHTML = `${target.toLocaleString()}${suffix}`;
+      else el.textContent = target.toLocaleString();
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+/* 計算ボタン */
+$('#calcBtn').addEventListener('click', () => {
+  const isFirst = !$('#resultArea').classList.contains('show');
+  $('#resultArea').classList.add('show');
+  $('#ctaWrap').classList.add('calculated');
+  $('#calcBtn').textContent = '↻ 再診断する';
+  renderResults();
+  if (isFirst) setTimeout(() => $('#mainCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+});
+
+/* シェア */
+function buildShare() {
+  const r = calc();
+  const level = getLevel(r.totalScore);
+  const pattern = PATTERNS[r.patternKey] || PATTERNS.A;
+  return `【恋愛依存度診断】
+
+依存スコア：${r.totalScore}/100（${level.label}）
+タイプ：「${pattern.name}」
+
+相手依存：${r.scoreA} / 恋愛依存：${r.scoreB} / 別れ恐怖：${r.scoreC}
+
+年間感情コスト：${r.annualCostTotal}時間
+→ 本${Math.floor(r.annualCostTotal / 8)}冊・副業¥${Math.round(r.annualCostTotal * 500 / 10000)}万円分
+
+#恋愛依存度診断 #恋愛診断`;
+}
+
+$('#copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(buildShare()); showToast('COPIED'); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = buildShare();
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('COPIED');
+  }
+});
+$('#tweetBtn').addEventListener('click', () => {
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildShare())}&url=${encodeURIComponent(location.href)}`, '_blank', 'noopener');
+});
+
+function showToast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* 初期化 */
+renderQuestions();
+updateProgress();
+updateLivePreview();
+setTimeout(() => {
+  const ov = document.getElementById('bootOverlay');
+  if (ov) ov.remove();
+}, 2500);
+</script>
+</body>
+</html>
